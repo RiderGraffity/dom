@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB Color Picker</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        gap: 30px;
+    }
+
+    .square {
+        width: 200px;
+        height: 200px;
+        background: rgb(35, 35, 35);
+        border: 2px solid #333;
+    }
+
+    .controls {
+        width: 350px;
+    }
+
+    .slider-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+
+    .slider-row label {
+        width: 20px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .r { color: red; }
+    .g { color: green; }
+    .b { color: blue; }
+
+    input[type="range"] {
+        flex: 1;
+    }
+
+    .value {
+        width: 50px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="square" id="square"></div>
+
+<div class="controls">
+
+    <div class="slider-row">
+        <label class="r">R</label>
+        <input type="range" id="red" min="0" max="255" value="35">
+        <span class="value" id="redValue">35</span>
+    </div>
+
+    <div class="slider-row">
+        <label class="g">G</label>
+        <input type="range" id="green" min="0" max="255" value="35">
+        <span class="value" id="greenValue">35</span>
+    </div>
+
+    <div class="slider-row">
+        <label class="b">B</label>
+        <input type="range" id="blue" min="0" max="255" value="35">
+        <span class="value" id="blueValue">35</span>
+    </div>
+
+</div>
+
+<script>
+const square = document.getElementById('square');
+
+const red = document.getElementById('red');
+const green = document.getElementById('green');
+const blue = document.getElementById('blue');
+
+const redValue = document.getElementById('redValue');
+const greenValue = document.getElementById('greenValue');
+const blueValue = document.getElementById('blueValue');
+
+function updateColor() {
+    const r = red.value;
+    const g = green.value;
+    const b = blue.value;
+
+    square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+    redValue.textContent = r;
+    greenValue.textContent = g;
+    blueValue.textContent = b;
+}
+
+red.addEventListener('input', updateColor);
+green.addEventListener('input', updateColor);
+blue.addEventListener('input', updateColor);
+
+updateColor();
+</script>
+
+</body>
+</html>

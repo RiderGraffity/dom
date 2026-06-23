@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контекстне меню</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 30px;
+        height: 100vh;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .context-menu {
+        position: absolute;
+        display: none;
+        background: white;
+        border: 1px solid #ccc;
+        min-width: 180px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+
+    .menu-item {
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    .menu-item:hover {
+        background-color: #f0f0f0;
+    }
+</style>
+</head>
+<body>
+
+<h2>Клікніть правою кнопкою миші</h2>
+
+<button id="myButton">Кнопка</button>
+
+
+<div id="pageMenu" class="context-menu">
+    <div class="menu-item">Оновити</div>
+    <div class="menu-item">Копіювати</div>
+    <div class="menu-item">Вставити</div>
+</div>
+
+
+<div id="buttonMenu" class="context-menu">
+    <div class="menu-item">Натиснути кнопку</div>
+    <div class="menu-item">Змінити текст</div>
+</div>
+
+<script>
+const pageMenu = document.getElementById("pageMenu");
+const buttonMenu = document.getElementById("buttonMenu");
+const button = document.getElementById("myButton");
+
+
+document.addEventListener("click", () => {
+    pageMenu.style.display = "none";
+    buttonMenu.style.display = "none";
+});
+
+
+document.addEventListener("contextmenu", (e) => {
+
+    if (e.target === button) return;
+
+    e.preventDefault();
+
+    buttonMenu.style.display = "none";
+
+    pageMenu.style.left = e.pageX + "px";
+    pageMenu.style.top = e.pageY + "px";
+    pageMenu.style.display = "block";
+});
+
+
+button.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+
+    pageMenu.style.display = "none";
+
+    buttonMenu.style.left = e.pageX + "px";
+    buttonMenu.style.top = e.pageY + "px";
+    buttonMenu.style.display = "block";
+});
+
+
+const buttonItems = buttonMenu.querySelectorAll(".menu-item");
+
+buttonItems[0].addEventListener("click", () => {
+    alert("Кнопка натиснута!");
+});
+
+buttonItems[1].addEventListener("click", () => {
+    button.textContent = "Текст змінено";
+});
+</script>
+
+</body>
+</html>

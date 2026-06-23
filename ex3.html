@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resizable Block</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+    }
+
+    .box {
+        position: relative;
+        width: 600px;
+        height: 250px;
+        padding: 30px;
+        border: 2px solid #999;
+        overflow: auto;
+        box-sizing: border-box;
+    }
+
+    .box p {
+        font-size: 32px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .resizer {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 20px;
+        height: 20px;
+        background: gray;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        cursor: nwse-resize;
+    }
+</style>
+</head>
+<body>
+
+<div class="box" id="box">
+    <p>
+        Lorem Ipsum is simply dummy text of the printing and
+        typesetting industry.
+    </p>
+
+    <div class="resizer" id="resizer"></div>
+</div>
+
+<script>
+    const box = document.getElementById("box");
+    const resizer = document.getElementById("resizer");
+
+    let isResizing = false;
+
+    resizer.addEventListener("mousedown", (e) => {
+        isResizing = true;
+
+        document.addEventListener("mousemove", resize);
+        document.addEventListener("mouseup", stopResize);
+    });
+
+    function resize(e) {
+        if (!isResizing) return;
+
+        box.style.width = e.clientX - box.offsetLeft + "px";
+        box.style.height = e.clientY - box.offsetTop + "px";
+    }
+
+    function stopResize() {
+        isResizing = false;
+
+        document.removeEventListener("mousemove", resize);
+        document.removeEventListener("mouseup", stopResize);
+    }
+</script>
+
+</body>
+</html>
